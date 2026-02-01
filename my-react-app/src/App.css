@@ -1,0 +1,236 @@
+/* ===============================
+   Root Layout
+   =============================== */
+#root {
+  width: 100%;
+  height: 100%;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #151c1f;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: #e5e7eb;
+}
+
+/* Smooth everything */
+* {
+  box-sizing: border-box;
+}
+
+/* ===============================
+   Scrollbar Styling
+   =============================== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    rgba(148, 163, 184, 0.4),
+    rgba(148, 163, 184, 0.2)
+  );
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(203, 213, 225, 0.6);
+}
+
+/* ===============================
+   Focus States
+   =============================== */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ===============================
+   Glassmorphism Panels
+   =============================== */
+.glassmorphic {
+  background: linear-gradient(
+    180deg,
+    rgba(37, 150, 190, 0.15),
+    rgba(21, 28, 31, 0.85)
+  );
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  border: 1px solid rgba(37, 150, 190, 0.15);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(37, 150, 190, 0.08);
+}
+
+/* ===============================
+   Glow Animations
+   =============================== */
+@keyframes pulse-glow-red {
+  0%, 100% {
+    box-shadow:
+      0 0 12px rgba(239, 68, 68, 0.35),
+      inset 0 0 18px rgba(239, 68, 68, 0.12);
+  }
+  50% {
+    box-shadow:
+      0 0 22px rgba(239, 68, 68, 0.7),
+      inset 0 0 28px rgba(239, 68, 68, 0.25);
+  }
+}
+
+@keyframes pulse-glow-blue {
+  0%, 100% {
+    box-shadow:
+      0 0 12px rgba(59, 130, 246, 0.35),
+      inset 0 0 18px rgba(59, 130, 246, 0.12);
+  }
+  50% {
+    box-shadow:
+      0 0 22px rgba(59, 130, 246, 0.7),
+      inset 0 0 28px rgba(59, 130, 246, 0.25);
+  }
+}
+
+@keyframes pulse-glow-orange {
+  0%, 100% {
+    box-shadow:
+      0 0 12px rgba(249, 115, 22, 0.35),
+      inset 0 0 18px rgba(249, 115, 22, 0.12);
+  }
+  50% {
+    box-shadow:
+      0 0 22px rgba(249, 115, 22, 0.7),
+      inset 0 0 28px rgba(249, 115, 22, 0.25);
+  }
+}
+
+/* ===============================
+   Status Badge Glow Animations
+   =============================== */
+@keyframes pulse-badge-critical {
+  0%,100% { box-shadow: 0 0 8px rgba(239,68,68,0.8),0 0 16px rgba(239,68,68,0.4),inset 0 0 10px rgba(239,68,68,0.2);}
+  50% { box-shadow: 0 0 16px rgba(239,68,68,1),0 0 24px rgba(239,68,68,0.6),inset 0 0 16px rgba(239,68,68,0.3);}
+}
+
+@keyframes pulse-badge-active {
+  0%,100% { box-shadow:0 0 8px rgba(59,130,246,0.7),0 0 14px rgba(59,130,246,0.3),inset 0 0 10px rgba(59,130,246,0.15);}
+  50% { box-shadow:0 0 14px rgba(59,130,246,0.9),0 0 20px rgba(59,130,246,0.5),inset 0 0 14px rgba(59,130,246,0.2);}
+}
+
+@keyframes pulse-badge-responded {
+  0%,100% { box-shadow:0 0 8px rgba(34,197,94,0.6),0 0 14px rgba(34,197,94,0.25),inset 0 0 10px rgba(34,197,94,0.1);}
+  50% { box-shadow:0 0 14px rgba(34,197,94,0.8),0 0 20px rgba(34,197,94,0.4),inset 0 0 14px rgba(34,197,94,0.15);}
+}
+
+@keyframes pulse-badge-pending {
+  0%,100% { box-shadow:0 0 6px rgba(148,163,184,0.4),0 0 12px rgba(148,163,184,0.2),inset 0 0 8px rgba(148,163,184,0.1);}
+  50% { box-shadow:0 0 12px rgba(148,163,184,0.6),0 0 18px rgba(148,163,184,0.3),inset 0 0 12px rgba(148,163,184,0.15);}
+}
+
+/* Badge Classes */
+.badge-critical { animation: pulse-badge-critical 0.8s ease-in-out infinite; }
+.badge-active { animation: pulse-badge-active 1.8s ease-in-out infinite; }
+.badge-responded { animation: pulse-badge-responded 2.4s ease-in-out infinite; }
+.badge-pending { animation: pulse-badge-pending 2.8s ease-in-out infinite; }
+
+/* ===============================
+   Hover Glow Container
+   =============================== */
+.hover-glow-container {
+  position: relative;
+  isolation: isolate;
+}
+
+.hover-glow-effect {
+  position: absolute;
+  inset: -1px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    600px circle at var(--x,50%) var(--y,50%),
+    rgba(59,130,246,0.15),
+    transparent 40%
+  );
+}
+
+.hover-glow-container:hover .hover-glow-effect {
+  opacity: 1;
+}
+
+/* ===============================
+   Global Buttons
+   =============================== */
+button {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border: none;
+  border-radius: 0.5rem;
+  font-family: inherit;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.15s ease;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+  animation: none;
+}
+
+/* Hover & Lift */
+button:hover:not(:disabled) { transform: translateY(-1px); }
+button:active:not(:disabled) { transform: translateY(0); }
+
+/* Default Hover Glow (neutral) */
+button:hover:not(:disabled):not(.glow-blue):not(.glow-red):not(.glow-orange) {
+  background-color: rgba(37,150,190,0.12);
+  box-shadow:0 0 0 1px rgba(37,150,190,0.25),0 6px 18px rgba(0,0,0,0.35);
+}
+
+/* Color-specific Hover Glows */
+button.glow-blue:hover:not(:disabled) {
+  box-shadow: inset 0 0 12px rgba(59,130,246,0.35),0 6px 18px rgba(0,0,0,0.35);
+  animation: pulse-glow-blue 2.2s ease-in-out infinite;
+}
+
+button.glow-red:hover:not(:disabled) {
+  box-shadow: inset 0 0 12px rgba(239,68,68,0.35),0 6px 18px rgba(0,0,0,0.35);
+  animation: pulse-glow-red 2.2s ease-in-out infinite;
+}
+
+button.glow-orange:hover:not(:disabled) {
+  box-shadow: inset 0 0 12px rgba(249,115,22,0.35),0 6px 18px rgba(0,0,0,0.35);
+  animation: pulse-glow-orange 2.2s ease-in-out infinite;
+}
+
+/* Active Click Feedback */
+button:active.glow-blue {
+  box-shadow: inset 0 0 12px rgba(59,130,246,0.45),0 3px 10px rgba(0,0,0,0.25);
+}
+
+button:active.glow-red {
+  box-shadow: inset 0 0 12px rgba(239,68,68,0.45),0 3px 10px rgba(0,0,0,0.25);
+}
+
+button:active.glow-orange {
+  box-shadow: inset 0 0 12px rgba(249,115,22,0.45),0 3px 10px rgba(0,0,0,0.25);
+}

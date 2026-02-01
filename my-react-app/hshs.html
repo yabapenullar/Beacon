@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 7: Session 1</title>
+  
+  
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #9fa5d5, #e8f5c8);
+      color: #333;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #ffffff, #f0f0f0);
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    button {
+      padding: 8px 14px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    /* Default button (Change / others) */
+    .btn-change {
+      background: #007bff;
+    }
+
+    .btn-change:hover {
+      background: #007bff;
+      box-shadow: 0 0 10px #007bff, 0 0 20px #007bff;
+      color: #000;
+      transform: translateY(-2px);
+    }
+
+    /* Reset button */
+    .btn-reset {
+      background: #dc3545;
+      margin-left: 10px;
+    }
+
+    .btn-reset:hover {
+      background: #ff4d4d;
+      box-shadow: 0 0 10px #ff4d4d, 0 0 20px #ff4d4d;
+      color: #000;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root" class="container"></div>
+
+  <script type="text/babel">
+    // Exercise 1: Alert Button
+    function PressButton() {
+      return (
+        <div className="card">
+          <h3>1. Alert Exercise</h3>
+          <button className="btn-change" onClick={() => alert("You pressed the button!")}>
+            Press Me
+          </button>
+        </div>
+      );
+    }
+
+    // Exercise 2: Click Counter (State) with Reset
+    function ClickCounter() {
+      const [count, setCount] = React.useState(0);
+      return (
+        <div className="card">
+          <h3>2. Counter Exercise</h3>
+          <p>Count: {count}</p>
+          <button className="btn-change" onClick={() => setCount(count + 1)}>
+            Increase
+          </button>
+          <button className="btn-reset" onClick={() => setCount(0)}>
+            Reset
+          </button>
+        </div>
+      );
+    }
+
+    // Exercise 3: Change Text with Reset
+    function ChangeText() {
+      const [msg, setMsg] = React.useState("Hello!");
+
+      
+      return (
+        <div className="card">
+          <h3>3. Text Exercise</h3>
+          <p>{msg}</p>
+          <button className="btn-change" onClick={() => setMsg("You clicked the button!")}>
+            Change
+          </button>
+          <button className="btn-reset" onClick={() => setMsg("hello")}>
+            Reset
+          </button>
+        </div>
+      );
+    }
+
+    // Main App Component
+    function App() {
+      return (
+        <div>
+          <h1>Module 7 Tasks</h1>
+          <PressButton />
+          <ClickCounter />
+          <ChangeText />
+        </div>
+      );
+    }
+
+    // Render to the 'root' div
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+</body>
+</html>
